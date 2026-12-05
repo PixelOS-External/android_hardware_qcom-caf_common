@@ -466,7 +466,8 @@ ifeq ($(BOARD_SUPPORTS_OPENSOURCE_STHAL),true)
 endif
 
 # Add thermal HAL to PRODUCT_SOONG_NAMESPACES
-ifneq ($(filter $(LEGACY_UM_PLATFORMS),$(TARGET_BOARD_PLATFORM)),)
+# holi runs a 6.1 kernel, whose sensor names only the current HAL knows
+ifneq ($(filter-out holi,$(filter $(LEGACY_UM_PLATFORMS),$(TARGET_BOARD_PLATFORM))),)
     PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/thermal-legacy-um
 else
     PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/thermal
